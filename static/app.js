@@ -50,9 +50,6 @@ async function loadMeta() {
   state.statuses = meta.statuses;
   const scan = meta.last_scan ? `${meta.last_scan.status} scan · ${fmtTime(meta.last_scan.completed_at || meta.last_scan.started_at)}` : "no scan yet";
   $("#metaLine").textContent = `${meta.project_count} projects · ${scan} · v${meta.version}`;
-  $("#statusFilter").innerHTML = `<option value="">All statuses</option>` + state.statuses.filter((item) => meta.status_counts[item.id]).map((item) => (
-    `<option value="${item.id}">${item.label}</option>`
-  )).join("");
   $("#stats").innerHTML = [
     stat("Projects", meta.project_count, { kind: "all" }),
     ...Object.entries(meta.source_counts).map(([type, count]) => stat(displayLabel(type), count, { kind: "source", value: type })),
@@ -72,7 +69,6 @@ async function loadMeta() {
       } else if (tile.dataset.filterKind === "source") {
         state.source = state.source === tile.dataset.filterValue ? "" : tile.dataset.filterValue;
       }
-      $("#statusFilter").value = state.status;
       loadProjects();
       loadMeta();
     });
@@ -470,12 +466,6 @@ function escapeHtml(value) {
 $("#searchInput").addEventListener("input", (event) => {
   state.q = event.target.value;
   loadProjects();
-});
-
-$("#statusFilter").addEventListener("change", (event) => {
-  state.status = event.target.value;
-  loadProjects();
-  loadMeta();
 });
 
 $("#sortBy").addEventListener("change", (event) => {

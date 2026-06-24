@@ -162,8 +162,7 @@ h1 {
   margin-bottom: 10px;
 }
 
-#searchInput,
-#statusFilter {
+#searchInput {
   grid-column: 1 / -1;
 }
 
@@ -512,8 +511,7 @@ textarea {
 @media (max-width: 880px) {
   .workspace,
   .detail-grid,
-  .editor,
-  .filters {
+  .editor {
     grid-template-columns: 1fr;
   }
 
