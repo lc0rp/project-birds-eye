@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Birds Eye</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Birds Eye</h1>
+          <p id="metaLine">Local project status</p>
+        </div>
+        <div class="actions">
+          <button id="scanButton" title="Rescan ~/dev and ~/work">↻</button>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search projects">
+            <select id="statusFilter" aria-label="Status filter">
+              <option value="">All statuses</option>
+            </select>
+            <select id="sortBy" aria-label="Sort projects">
+              <option value="status">Status</option>
+              <option value="score">Score</option>
+              <option value="updated">Last updated</option>
+              <option value="created">Created</option>
+              <option value="name">Name</option>
+              <option value="last_signal">Last signal</option>
+              <option value="sources">Source count</option>
+              <option value="priority" selected>Priority</option>
+            </select>
+            <button id="sortDirToggle" class="sort-toggle" type="button" data-direction="asc" title="Ascending" aria-label="Sort ascending">
+              <span class="sort-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </aside>
+
+        <article class="detail" id="detail">
+          <div class="empty">Select a project</div>
+        </article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
