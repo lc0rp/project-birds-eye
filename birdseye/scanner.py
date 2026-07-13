@@ -10,7 +10,16 @@ from typing import Any
 from .db import begin_scan_run, connect, finish_scan_run, init_db, reconcile_para_locations, slugify, upsert_project, upsert_source
 
 DEFAULT_DB = Path("data/birds-eye.sqlite")
-DEFAULT_ROOTS = [Path("~/dev").expanduser(), Path("~/work").expanduser()]
+
+
+def roots_from_env(value: str | None = None) -> list[Path]:
+    raw = os.environ.get("BIRDS_EYE_ROOTS", "") if value is None else value
+    if raw.strip():
+        return [Path(item).expanduser() for item in raw.split(os.pathsep) if item.strip()]
+    return [Path("~/dev").expanduser(), Path("~/work").expanduser()]
+
+
+DEFAULT_ROOTS = roots_from_env()
 SKIP_DIRS = {
     ".git",
     ".venv",

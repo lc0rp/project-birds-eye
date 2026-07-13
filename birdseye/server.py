@@ -16,7 +16,7 @@ from .scanner import DEFAULT_DB, DEFAULT_ROOTS, scan_roots
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
-OPENABLE_ROOTS = [Path("/path/to/dev"), Path("/path/to/work")]
+OPENABLE_ROOTS = [root.resolve() for root in DEFAULT_ROOTS]
 
 
 class App:

@@ -7,31 +7,17 @@ It is intentionally dependency-free: Python standard library backend, SQLite per
 ## Run
 
 ```sh
+cp .env.example .env
+set -a
+source .env
+set +a
 python3 -m birdseye.server --scan --host 127.0.0.1 --port 8765
 ```
 
 Open `http://127.0.0.1:8765`.
 
-To expose it on Tailscale from this Mac:
-
-```sh
-HOST=0.0.0.0 PORT=8765 python3 -m birdseye.server --scan
-```
-
-Open `http://100.64.0.1:8765` from another device on the tailnet.
-
-For a persistent Mac service, load the LaunchAgent:
-
-```sh
-cp ops/com.example.birds-eye.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/501 ~/Library/LaunchAgents/com.example.birds-eye.plist
-launchctl enable gui/501/com.example.birds-eye
-```
-
-LaunchAgent logs are written to:
-
-- `/path/to/dev/birds-eye/data/birds-eye-launchd.out.log`
-- `/path/to/dev/birds-eye/data/birds-eye-launchd.err.log`
+Keep project roots, database locations, and bind addresses in the ignored `.env`
+file. Use `BIRDS_EYE_ROOTS` with the platform path separator (`:` on macOS/Linux).
 
 ## Commands
 

@@ -391,7 +391,7 @@ function isUrl(value) {
 }
 
 function isLocalPath(value) {
-  return typeof value === "string" && value.startsWith("/home/user/");
+  return typeof value === "string" && (/^\//.test(value) || /^[A-Za-z]:[\\/]/.test(value));
 }
 
 function linkForRef(value) {

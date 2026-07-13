@@ -1,12 +1,18 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
 from birdseye.db import add_comment, archive_project, connect, get_project, init_db, mark_project_as_resource, patch_project, reconcile_para_locations, stats, upsert_project, upsert_source
-from birdseye.scanner import derive_status, discover_projects, remote_to_github, scan_path
+from birdseye.scanner import derive_status, discover_projects, remote_to_github, roots_from_env, scan_path
 
 
 class ScannerTests(unittest.TestCase):
+    def test_roots_from_env_uses_platform_path_separator(self):
+        roots = roots_from_env(f"~/projects{os.pathsep}/srv/work")
+        self.assertEqual(roots[0], Path("~/projects").expanduser())
+        self.assertEqual(roots[1], Path("/srv/work"))
+
     def test_remote_to_github_supports_ssh_and_https(self):
         self.assertEqual(remote_to_github("git@github.com:owner/repo.git"), "https://github.com/owner/repo")
         self.assertEqual(remote_to_github("https://github.com/owner/repo.git"), "https://github.com/owner/repo")

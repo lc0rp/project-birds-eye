@@ -4,3 +4,17 @@ __pycache__/
 .playwright-mcp/
 data/
 output/
+.codex/
+.orchestration/
+
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+*.p12
+*.pfx
+*.log
