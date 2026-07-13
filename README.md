@@ -1,6 +1,6 @@
-# Birds Eye
+# Birds Eye View
 
-Birds Eye is a local project-status tracker for keeping an operational view of projects across folders, GitHub repositories, worklogs, and manual updates.
+If you start more projects than you can finish, you invetivably end up with a graveyard of folders, GitHub repositories, worklogs, and random files in various states of fermentation - some are zombies, some are fossils. You may not remember where everything is and wish you could do an intelligent scan of it all. Birds Eye View does just that. It turns your mess of folders into an operational project view, complete with status, last active markers, prioritization based on various criteria, and bulk actions.
 
 It is intentionally dependency-free: Python standard library backend, SQLite persistence, and a static browser UI.
 
